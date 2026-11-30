@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Le mode sombre est piloté par la classe .dark sur <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Jetons de design (clair par défaut) ---------- */
+:root {
+  --bg: #f4f7fb;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef3f9;
+  --text: #0c1521;
+  --muted: #364252;
+  --line: rgb(12 21 33 / 0.12);
+  --accent: #0a62c4; /* 5.9:1 sur blanc */
+  --on-accent: #ffffff;
+  --accent-soft: rgb(10 98 196 / 0.09);
+  --shadow: 0 1px 2px rgb(12 21 33 / 0.05), 0 8px 24px -12px rgb(12 21 33 / 0.18);
+  --shadow-lg: 0 2px 4px rgb(12 21 33 / 0.06), 0 24px 48px -18px rgb(10 98 196 / 0.35);
+  --header-bg: rgb(244 247 251 / 0.95);
+}
+
+:root.dark {
+  --bg: #080c11;
+  --bg-alt: #0b1118;
+  --surface: #101720;
+  --surface-2: #151f2a;
+  --text: #f3f5f7;
+  --muted: #c4cdd8;
+  --line: rgb(255 255 255 / 0.12);
+  --accent: #3b9cff; /* 6.6:1 sur --surface */
+  --on-accent: #06101a;
+  --accent-soft: rgb(59 156 255 / 0.12);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -18px rgb(59 156 255 / 0.35);
+  --header-bg: rgb(8 12 17 / 0.9);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --shadow-card: var(--shadow);
+  --shadow-card-hover: var(--shadow-lg);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-slow-zoom: slow-zoom 24s ease-in-out infinite alternate;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-30px, 24px, 0) scale(1.08); }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+::selection { background: var(--accent); color: var(--on-accent); }
+svg.icon {
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Apparition au défilement ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Cartes : survol (souris) + appui (tactile) + focus clavier ---------- */
+.card-fx {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s, border-color 0.35s, background-color 0.35s;
+}
+.card-fx .card-img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card-fx:active { transform: scale(0.985); }
+.card-fx:focus-within { border-color: var(--accent); }
+@media (hover: hover) {
+  .card-fx:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .card-fx:hover .card-img { transform: scale(1.07); }
+  .card-fx:hover .card-arrow { transform: rotate(-45deg); background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+}
+.card-fx:active .card-arrow { transform: rotate(-45deg); }
+.card-arrow { transition: transform 0.35s, background-color 0.35s, color 0.35s, border-color 0.35s; }
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .card-fx:hover, .card-fx:active { transform: none; }
+  .card-fx:hover .card-img { transform: none; }
+}
