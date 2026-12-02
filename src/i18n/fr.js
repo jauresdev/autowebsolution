@@ -125,17 +125,18 @@ const fr = {
     intro:
       "Nous développons des sites web adaptés aux besoins des professionnels de l'automobile.",
     stamp: "PROJET / 001",
-    tag: "PRÉSENTATION AUTOMOBILE",
+    tag: "SITE VITRINE ET CATALOGUE",
     name: "IliAuto",
-    imageAlt: "Présentation d'un véhicule pour le projet IliAuto",
+    imageAlt: "Capture d'écran de la page d'accueil du site IliAuto",
+    visit: "Voir le site IliAuto",
     description:
-      "Un projet de site web conçu pour présenter des véhicules, des services et faciliter les échanges avec les clients.",
+      "Une plateforme qui présente la boutique d'un concessionnaire, sous forme de site vitrine avec catalogue de voitures. Grâce à son back-end, l'administrateur gère lui-même et en toute indépendance son catalogue et ses informations.",
     meta: [
-      { label: "PROJET", value: "Site vitrine" },
-      { label: "DOMAINE", value: "Automobile" },
+      { label: "PROJET", value: "Site vitrine avec catalogue" },
+      { label: "DOMAINE", value: "Concessionnaire automobile" },
+      { label: "ADMINISTRATION", value: "Back-end de gestion du catalogue" },
       { label: "TECHNOLOGIES", value: "React · PHP" },
     ],
-    note: "Projet de portfolio. Les images présentées ici sont illustratives.",
   },
 
   steps: {

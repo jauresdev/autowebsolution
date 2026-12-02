@@ -3,10 +3,13 @@ const UNSPLASH = "https://images.unsplash.com/photo-";
 const q = (id, w, quality) =>
   `${UNSPLASH}${id}?auto=format&fit=crop&w=${w}&q=${quality}`;
 
+export const ILIAUTO_URL = "https://iliauto.site.je";
+
 export const images = {
   hero: q("1503376780353-7e6692767b70", 2200, 85),
   manifesto: q("1492144534655-ae79c964c9d7", 2000, 80),
-  project: q("1503376780353-7e6692767b70", 1800, 85),
+  project: "/iliauto.webp", // capture d'écran du site IliAuto
+
 };
 
 export const audienceIds = [

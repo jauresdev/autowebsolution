@@ -123,17 +123,18 @@ const en = {
     intro:
       "We develop websites tailored to the needs of automotive professionals.",
     stamp: "PROJECT / 001",
-    tag: "AUTOMOTIVE SHOWCASE",
+    tag: "SHOWCASE WEBSITE AND CATALOGUE",
     name: "IliAuto",
-    imageAlt: "Vehicle showcase for the IliAuto project",
+    imageAlt: "Screenshot of the IliAuto website home page",
+    visit: "Visit the IliAuto website",
     description:
-      "A website project designed to showcase vehicles and services and to make communication with customers easier.",
+      "A platform that presents a car dealer's shop, as a showcase website with a car catalogue. Thanks to its back-end, the administrator independently manages their own catalogue and information.",
     meta: [
-      { label: "PROJECT", value: "Showcase website" },
-      { label: "INDUSTRY", value: "Automotive" },
+      { label: "PROJECT", value: "Showcase website with catalogue" },
+      { label: "INDUSTRY", value: "Car dealership" },
+      { label: "ADMINISTRATION", value: "Back-end to manage the catalogue" },
       { label: "TECHNOLOGIES", value: "React · PHP" },
     ],
-    note: "Portfolio project. The images shown here are for illustration only.",
   },
 
   steps: {

@@ -1,8 +1,9 @@
-import { images } from "../data/media.js";
+import { ILIAUTO_URL, images } from "../data/media.js";
 import { useI18n } from "../i18n/context.js";
+import { ArrowIcon } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
-import { container, kicker, sectionPad } from "./styles.js";
+import { btnPrimary, container, kicker, sectionPad } from "./styles.js";
 
 export default function Projects() {
   const { t } = useI18n();
@@ -15,12 +16,12 @@ export default function Projects() {
 
         <Reveal>
           <article className="card-fx grid overflow-hidden rounded-3xl border border-line bg-surface shadow-card lg:grid-cols-[1.4fr_1fr]">
-            <div className="relative min-h-[260px] overflow-hidden bg-surface-2 sm:min-h-[360px] lg:min-h-[470px]">
+            <div className="relative aspect-[1592/944] overflow-hidden bg-[#141414] lg:aspect-auto lg:min-h-[470px]">
               <img
                 src={images.project}
                 alt={p.imageAlt}
                 loading="lazy"
-                className="card-img absolute inset-0 h-full w-full object-cover brightness-90"
+                className="card-img absolute inset-0 h-full w-full object-contain object-center"
               />
               <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-black/65 px-4 py-2 text-[11px] font-bold tracking-[0.16em] text-white backdrop-blur">
                 {p.stamp}
@@ -45,11 +46,16 @@ export default function Projects() {
                   </div>
                 ))}
               </dl>
+
+              <a href={ILIAUTO_URL} target="_blank" rel="noreferrer" className={`${btnPrimary} self-start`}>
+                {p.visit}
+                <ArrowIcon className="size-[18px] transition-transform duration-300 group-hover:translate-x-1" />
+                <span className="sr-only"> {t.a11y.externalLink}</span>
+              </a>
             </div>
           </article>
         </Reveal>
 
-        <p className="mt-4 text-xs text-muted">{p.note}</p>
       </div>
     </section>
   );
